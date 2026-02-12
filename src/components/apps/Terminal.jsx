@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useWindowManager } from '../windows/WindowManager';
 
 const Terminal = ({ initialCommand = null }) => {
-  const { openWindow } = useWindowManager();
+  const { openWindow, closeWindow, activeWindowId, setMatrixMode, setStealthMode } = useWindowManager();
   const [history, setHistory] = useState([
-    { type: 'output', content: "root@kali:~#", color: "#00f2ff" },
-    { type: 'output', content: "    _  __     _ _ \n   | |/ /__ _| (_)\n   | ' // _` | | |\n   | . \\ (_| | | |\n   |_|\\_\\__,_|_|_|\n    ", color: "#00f2ff" },
-    { type: 'output', content: "Welcome to Kali Linux Terminal! Type `help` to get started.", color: "#00f2ff" },
+    { type: 'output', content: "root@kali:~#", color: "#ff0000" },
+    { type: 'output', content: "    _  __     _ _ \n   | |/ /__ _| (_)\n   | ' // _` | | |\n   | . \\ (_| | | |\n   |_|\\_\\__,_|_|_|\n    ", color: "#ff0000" },
+    { type: 'output', content: "Welcome to Kali Linux Terminal! Type `help` to get started.", color: "#ff0000" },
     { type: 'output', content: "" },
   ]);
   const [input, setInput] = useState("");
@@ -43,7 +43,10 @@ const Terminal = ({ initialCommand = null }) => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      scrollRef.current.scrollTo({
+        top: scrollRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
     }
   }, [history]);
 
@@ -132,8 +135,67 @@ const Terminal = ({ initialCommand = null }) => {
         newHistory.push({ type: 'output', content: `Starting Nmap scan on ${argsStr || 'network'}...\nHost is up (0.001s latency).\nPORT   STATE SERVICE\n80/tcp open  http\n443/tcp open  https` });
         break;
 
+      case 'stealth':
+        setStealthMode(prev => !prev);
+        newHistory.push({ type: 'output', content: "Toggling Gray Man Persona... (Press command again to return)" });
+        break;
+
+      case 'assistant':
+        if (!argsStr) {
+            newHistory.push({ type: 'output', content: "Core AI: How can I assist you, Operator? (Usage: assistant <query>)" });
+        } else {
+             newHistory.push({ type: 'output', content: `Processing query: "${argsStr}"...` });
+             setTimeout(() => {
+                 const responses = [
+                     "Analyzing target architecture... Vulnerability found in glibc. Recommend exploit CVE-2023-4911.",
+                     "Optimizing network route for maximum stealth. Tor circuit established.",
+                     "Decrypted payload hash matches known signature: Lazarus Group APT.",
+                     "Deploying polymorphic shellcode... Success. Session established."
+                 ];
+                 const response = responses[Math.floor(Math.random() * responses.length)];
+                 setHistory(prev => [...prev, { type: 'output', content: `[AI]: ${response}`, color: '#00ff00' }]);
+             }, 1500);
+        }
+        break;
+
       case 'exit':
         newHistory.push({ type: 'output', content: "logout" });
+        setTimeout(() => closeWindow(activeWindowId), 100);
+        break;
+
+      case 'matrix':
+      case 'cmatrix':
+      case 'hollywood':
+        setMatrixMode(prev => !prev);
+        newHistory.push({ type: 'output', content: "Taking the Red Pill... (Press command again to exit)" });
+        break;
+
+      case 'god':
+        newHistory.push({ type: 'output', content: "GOD MODE ACTIVATED.\nUnlimited Power Granted.\nSystem Resources: UNBOUNDED.\nNetwork Access: OMNIPOTENT." });
+        break;
+
+      case 'hack':
+        if (!argsStr) {
+            newHistory.push({ type: 'output', content: "Usage: hack <target>" });
+        } else {
+            const target = argsStr;
+            newHistory.push({ type: 'output', content: `Initiating attack on ${target}...` });
+            setTimeout(() => {
+                setHistory(prev => [...prev, { type: 'output', content: `[+] Scanning ports on ${target}...` }]);
+            }, 500);
+            setTimeout(() => {
+                setHistory(prev => [...prev, { type: 'output', content: `[+] Found open port: 80 (HTTP)` }]);
+                setHistory(prev => [...prev, { type: 'output', content: `[+] Found open port: 443 (HTTPS)` }]);
+                setHistory(prev => [...prev, { type: 'output', content: `[+] Found open port: 22 (SSH)` }]);
+            }, 1500);
+            setTimeout(() => {
+                setHistory(prev => [...prev, { type: 'output', content: `[*] Brute-forcing SSH credentials...` }]);
+            }, 2500);
+            setTimeout(() => {
+                setHistory(prev => [...prev, { type: 'output', content: `[!] Success! Credentials found: root:toor` }]);
+                setHistory(prev => [...prev, { type: 'output', content: `[+] Accessing ${target}...` }]);
+            }, 4500);
+        }
         break;
 
       default:
@@ -155,9 +217,10 @@ const Terminal = ({ initialCommand = null }) => {
 
   return (
     <div 
-        className="h-full bg-black text-[#00f2ff] p-4 font-mono text-sm overflow-y-auto selection:bg-blue-900/30 border-2 border-[#00f2ff]/50 rounded-none relative"
+        className="h-full bg-black text-[#ff0000] p-4 font-mono text-sm overflow-y-auto selection:bg-red-900/30 border-2 border-[#ff0000]/50 rounded-none relative"
         ref={scrollRef}
         onClick={() => inputRef.current?.focus()}
+        data-lenis-prevent
     >
       {/* Simulation Command History */}
       {history.map((line, i) => (

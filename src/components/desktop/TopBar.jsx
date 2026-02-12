@@ -16,14 +16,14 @@ const TopBar = () => {
 
   return (
     <>
-      <div className="h-8 bg-[#0f111a] border-b border-[#2a2e3b] flex items-center justify-between px-4 select-none fixed top-0 w-full z-50 text-gray-300 text-sm font-medium">
+      <div className="h-10 bg-[#0f111a] border-b border-[#2a2e3b] flex items-center justify-between px-6 select-none fixed top-0 w-full z-50 text-gray-300 text-base font-medium">
         {/* Workspaces */}
-        <div className="flex space-x-1">
+        <div className="flex space-x-2">
           {[1, 2, 3, 4].map(ws => (
               <div 
                   key={ws}
                   onClick={() => setActiveWorkspace(ws)}
-                  className={`w-6 h-6 flex items-center justify-center rounded cursor-pointer transition-colors ${activeWorkspace === ws ? 'bg-[#3b4252] text-white font-bold shadow-sm' : 'hover:bg-white/10 text-gray-400'}`}
+                  className={`w-8 h-8 flex items-center justify-center rounded-lg cursor-pointer transition-all duration-200 ${activeWorkspace === ws ? 'bg-[#3b4252] text-white font-black shadow-[0_0_15px_rgba(59,66,82,0.5)] scale-110' : 'hover:bg-white/10 text-gray-400 hover:scale-105'}`}
               >
                   {ws}
               </div>

@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { Search, Terminal as TermIcon, Folder, Globe, Settings as SettingsIcon, Lock, LogOut, Shield, Wifi, Database, Key, Eye, Ghost, Layout } from 'lucide-react';
+import { Search, Terminal as TermIcon, Folder, Globe, Settings as SettingsIcon, Lock, LogOut, Shield, Wifi, Database, Key, Eye, Ghost, Layout, Activity, Network } from 'lucide-react';
 import { useWindowManager } from '../windows/WindowManager';
 import Terminal from '../apps/Terminal';
 import Explorer from '../apps/Explorer';
 import Browser from '../apps/Browser';
 import Settings from '../apps/Settings';
 import WidgetCenter from '../apps/WidgetCenter';
+import ProcessMonitor from '../apps/ProcessMonitor';
+import NeuralLink from '../apps/NeuralLink';
 import { motion } from 'framer-motion';
 
 const StartMenu = ({ onClose, onLogout, onLock }) => {
-  const { openWindow } = useWindowManager();
+  const { openWindow, setStealthMode } = useWindowManager();
   const [selectedCategory, setSelectedCategory] = useState('All Applications');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -29,6 +31,8 @@ const StartMenu = ({ onClose, onLogout, onLock }) => {
       { id: 'burpsuite', title: 'Burp Suite', icon: Ghost, color: 'text-gray-400 group-hover:text-orange-500', component: <Terminal initialCommand='burpsuite' />, category: 'Web Apps' },
       { id: 'sqlmap', title: 'sqlmap', icon: Database, color: 'text-gray-400 group-hover:text-yellow-500', component: <Terminal initialCommand='sqlmap --wizard' />, category: 'Database' },
       { id: 'john', title: 'John the Ripper', icon: Key, color: 'text-gray-400 group-hover:text-red-400', component: <Terminal initialCommand='john --test' />, category: 'Password Attacks' },
+      { id: 'monitor', title: 'Process Monitor', icon: Activity, color: 'text-gray-400 group-hover:text-green-500', component: <ProcessMonitor />, category: 'System' },
+      { id: 'neural', title: 'Neural Link', icon: Network, color: 'text-gray-400 group-hover:text-green-400', component: <NeuralLink />, category: 'System' },
   ];
 
 
@@ -47,6 +51,7 @@ const StartMenu = ({ onClose, onLogout, onLock }) => {
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
         transition={{ duration: 0.15 }}
         className="w-[700px] h-[500px] glass rounded-xl flex overflow-hidden text-gray-100 shadow-2xl border border-white/10 origin-bottom-left"
+        data-lenis-prevent
     >
         {/* Sidebar Actions */}
         <div className="w-16 bg-black/40 flex flex-col items-center py-6 space-y-6 border-r border-white/5 backdrop-blur-sm z-20">
@@ -64,6 +69,9 @@ const StartMenu = ({ onClose, onLogout, onLock }) => {
             </button>
             <button onClick={onLock} className="p-3 rounded-xl hover:bg-white/10 transition-all text-gray-400 hover:text-white" title="Lock">
                 <Lock className="w-5 h-5" />
+            </button>
+            <button onClick={() => setStealthMode(prev => !prev)} className="p-3 rounded-xl hover:bg-white/10 transition-all text-gray-400 hover:text-white" title="Stealth Mode">
+                <Ghost className="w-5 h-5" />
             </button>
             <button onClick={onLogout} className="p-3 rounded-xl hover:bg-white/10 transition-all text-red-400 hover:text-red-300 hover:bg-red-500/10" title="Logout">
                 <LogOut className="w-5 h-5" />

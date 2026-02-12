@@ -28,7 +28,7 @@ const CVPreviewWidget = () => {
             <Briefcase className="w-3 h-3" />
             Current Role
           </div>
-          <p className="text-[11px] text-gray-300 leading-tight">QA / Security Engineer @ Techsolaces</p>
+          <p className="text-[11px] text-gray-300 leading-tight">QA / Security Engineer @ Techsolace</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2 pt-2">

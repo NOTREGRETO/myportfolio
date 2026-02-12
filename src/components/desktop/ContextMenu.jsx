@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { FolderPlus, FilePlus, Image, Settings, RefreshCw, Terminal } from 'lucide-react';
+import { FolderPlus, FilePlus, Image, Settings, RefreshCw, Terminal, Trash2 } from 'lucide-react';
 
 const ContextMenu = ({ x, y, onClose, onAction }) => {
   const menuRef = useRef(null);
@@ -20,6 +20,8 @@ const ContextMenu = ({ x, y, onClose, onAction }) => {
     { type: 'separator' },
     { label: 'Open Terminal Here', icon: Terminal, action: 'open_terminal' },
     { type: 'separator' },
+    { label: 'Delete', icon: Trash2, action: 'delete', danger: true },
+    { type: 'separator' },
     { label: 'Change Background', icon: Image, action: 'change_bg' },
     { label: 'Display Settings', icon: Settings, action: 'settings' },
   ];
@@ -37,11 +39,11 @@ const ContextMenu = ({ x, y, onClose, onAction }) => {
         return (
             <button
                 key={index}
-                className="w-full text-left px-3 py-1.5 flex items-center space-x-3 hover:bg-[#2d2d2d] transition-colors group"
+                className={`w-full text-left px-3 py-1.5 flex items-center space-x-3 hover:bg-[#2d2d2d] transition-colors group ${item.danger ? 'hover:bg-red-500/10' : ''}`}
                 onClick={() => { onAction(item.action); onClose(); }}
             >
-                <item.icon className="w-4 h-4 text-gray-400 group-hover:text-kali-accent" />
-                <span className="text-sm text-gray-200">{item.label}</span>
+                <item.icon className={`w-4 h-4 ${item.danger ? 'text-red-400 group-hover:text-red-400' : 'text-gray-400 group-hover:text-kali-accent'}`} />
+                <span className={`text-sm ${item.danger ? 'text-red-300 group-hover:text-red-200' : 'text-gray-200'}`}>{item.label}</span>
             </button>
         );
       })}

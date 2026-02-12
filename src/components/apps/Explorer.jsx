@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Folder, FileText, Image, Music, Film, Download, ArrowUp, Home, Globe, File, Shield } from 'lucide-react';
 import { useWindowManager } from '../windows/WindowManager';
 import TextEditor from './TextEditor';
@@ -64,6 +64,10 @@ const fileSystem = {
 const Explorer = ({ initialPath = '/home/kali' }) => {
   const [currentPath, setCurrentPath] = useState(initialPath);
   const { openWindow } = useWindowManager();
+
+  useEffect(() => {
+    setCurrentPath(initialPath);
+  }, [initialPath]);
   
   const files = fileSystem[currentPath] || [];
 

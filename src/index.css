@@ -14,6 +14,13 @@ body {
   color: #fff;
   font-family: 'Inter', sans-serif;
   user-select: none;
+  cursor: url('https://img.icons8.com/3d-fluency/48/kali-linux.png') 24 24, auto;
+}
+
+/* Custom Cursor States */
+a, button, [role="button"] {
+  cursor: url('https://img.icons8.com/3d-fluency/48/kali-linux.png') 24 24, pointer;
+  cursor: pointer;
 }
 
 /* Custom scrollbar */
@@ -103,4 +110,59 @@ body.night-light {
 
 .pulse-cyan {
   animation: pulse-cyan 3s infinite;
+}
+
+/* Lenis Smooth Scroll CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrolling for Containers */
+[class*='overflow-y-auto'], [class*='overflow-auto'], .smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Momentum scroll for specific sections */
+.momentum-scroll {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* Better scrollbar for desktop feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }

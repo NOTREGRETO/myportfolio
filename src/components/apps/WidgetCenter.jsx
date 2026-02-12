@@ -5,6 +5,9 @@ import WeatherWidget from '../widgets/WeatherWidget';
 import CountdownWidget from '../widgets/CountdownWidget';
 import QuotesWidget from '../widgets/QuotesWidget';
 import LifeProgressWidget from '../widgets/LifeProgressWidget';
+import CyberWidget from '../widgets/CyberWidget';
+import ProjectPreviewWidget from '../widgets/ProjectPreviewWidget';
+import { Shield } from 'lucide-react';
 
 const WidgetCenter = () => {
   const [selectedWidget, setSelectedWidget] = useState('clock');
@@ -14,7 +17,9 @@ const WidgetCenter = () => {
     weather: { location: 'London', unit: '°C' },
     countdown: { title: 'New Year 2027', targetDate: '2027-01-01T00:00:00' },
     quotes: { interval: 10000 },
-    life: { birthDate: '2000-01-01', expectedAge: 80 }
+    life: { birthDate: '2000-01-01', expectedAge: 80 },
+    cyber: { name: 'Parth', role: 'Cybersecurity' },
+    project: {}
   });
 
   const widgets = [
@@ -23,6 +28,8 @@ const WidgetCenter = () => {
     { id: 'countdown', title: 'Countdown', icon: Calendar, component: CountdownWidget },
     { id: 'quotes', title: 'Quotes', icon: Quote, component: QuotesWidget },
     { id: 'life', title: 'Life Progress', icon: BarChart2, component: LifeProgressWidget },
+    { id: 'cyber', title: 'Cyber Profile', icon: Shield, component: CyberWidget },
+    { id: 'project', title: 'Project Preview', icon: Layout, component: ProjectPreviewWidget },
   ];
 
   const handleCopyLink = () => {
@@ -184,6 +191,19 @@ const WidgetCenter = () => {
                   </div>
                 )}
              </div>
+                
+                {selectedWidget === 'cyber' && (
+                  <div className="space-y-4">
+                    <p className="text-sm text-gray-400">This widget showcases your cybersecurity portfolio. Edit the code in <code className="text-blue-400">src/components/widgets/CyberWidget.jsx</code> to customize skills and stats.</p>
+                  </div>
+                )}
+
+                {selectedWidget === 'project' && (
+                  <div className="space-y-4">
+                    <p className="text-sm text-gray-400">This widget showcases your project portfolio. Edit the code in <code className="text-blue-400">src/components/widgets/ProjectPreviewWidget.jsx</code> to customize projects.</p>
+                  </div>
+                )}
+
 
              <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs leading-relaxed">
                 <strong>Pro Tip:</strong> In Notion, paste the generated link and select <strong>"Create Embed"</strong>. You can then resize the block to fit your layout perfectly.

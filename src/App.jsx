@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import Desktop from './components/desktop/Desktop';
-import { WindowProvider } from './components/windows/WindowManager';
+import { WindowProvider } from './components/windows/WindowManager.jsx';
 import BootSequence from './components/system/BootSequence';
 import ClockWidget from './components/widgets/ClockWidget';
 import WeatherWidget from './components/widgets/WeatherWidget';
 import CountdownWidget from './components/widgets/CountdownWidget';
 import QuotesWidget from './components/widgets/QuotesWidget';
 import LifeProgressWidget from './components/widgets/LifeProgressWidget';
+import CyberWidget from './components/widgets/CyberWidget';
+import ProjectPreviewWidget from './components/widgets/ProjectPreviewWidget';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -62,6 +64,40 @@ function App() {
     }
   }, []);
 
+  // Smooth Scrolling Initialization
+  useEffect(() => {
+    if (booted && !embedMode) {
+      // Import Lenis dynamically to avoid SSR issues if any, though this is Vite
+      import('lenis').then(({ default: Lenis }) => {
+        const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          direction: 'vertical',
+          gestureDirection: 'vertical',
+          smoothHover: true,
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 2,
+          infinite: false,
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        // Store lenis on window for debugging/access if needed
+        window.lenis = lenis;
+
+        return () => {
+          lenis.destroy();
+        };
+      });
+    }
+  }, [booted, embedMode]);
+
 
   if (embedMode) {
     const renderWidget = () => {
@@ -71,6 +107,8 @@ function App() {
         case 'countdown': return <CountdownWidget options={embedMode.options} />;
         case 'quotes': return <QuotesWidget options={embedMode.options} />;
         case 'life': return <LifeProgressWidget options={embedMode.options} />;
+        case 'cyber': return <CyberWidget options={embedMode.options} />;
+        case 'project': return <ProjectPreviewWidget options={embedMode.options} />;
         default: return <div className="text-white">Widget not found</div>;
       }
     };
